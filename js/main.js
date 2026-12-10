@@ -1,0 +1,284 @@
+'use strict';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const html = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const toast = document.getElementById('toast');
+  const yearEl = document.getElementById('year');
+
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  // Toast helper
+  let toastTimer;
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  // Theme Toggle with localStorage persistence
+  const savedTheme = localStorage.getItem('cv-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    html.setAttribute('data-theme', savedTheme);
+  }
+
+  themeToggle?.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('cv-theme', next);
+  });
+
+  // Mobile Menu Toggle
+  navToggle?.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      navToggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Active Nav Link on Scroll
+  const sections = document.querySelectorAll('main section[id]');
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -50% 0px' }
+  );
+  sections.forEach((sec) => sectionObserver.observe(sec));
+
+  // Scroll Reveal Animation
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  // Skills Filter
+  const skillButtons = document.querySelectorAll('[data-skill-filter]');
+  const skillCards = document.querySelectorAll('.skill-card');
+
+  skillButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.skillFilter;
+      skillButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      skillCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.skillType === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // Projects Filter
+  const projectButtons = document.querySelectorAll('[data-project-filter]');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  projectButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.projectFilter;
+      projectButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      projectCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.projectCat === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // Project Detail Modal
+  const projectDetails = [
+    {
+      badge: 'Pathloss 5',
+      title: 'Rancangan Transmisi Microwave Point-to-Point',
+      desc: 'Merancang tautan komunikasi gelombang mikro Point-to-Point antar dua stasiun untuk memastikan keandalan transmisi bebas hambatan.',
+      points: [
+        'Analisis profil elevasi lintasan dan kelurusan Line of Sight (LoS).',
+        'Evaluasi clearance Fresnel Zone dan penentuan tinggi menara antena.',
+        'Perhitungan Link Budget (EIRP, Free Space Path Loss, Fade Margin, dan Availability).'
+      ]
+    },
+    {
+      badge: 'CST Studio Suite',
+      title: 'Desain Antena Mikrostrip 915 MHz (4x1 Array)',
+      desc: 'Merancang dan mensimulasikan antena mikrostrip konfigurasi 4x1 array yang bekerja pada pita frekuensi 915 MHz.',
+      points: [
+        'Perhitungan dimensi patch, saluran pencatu (feedline), dan teknik matching impedansi.',
+        'Optimasi parameter S11 (Return Loss < -10 dB) dan VSWR pada frekuensi kerja 915 MHz.',
+        'Peningkatan gain dan directivity menggunakan susunan array 4x1 elemen.'
+      ]
+    },
+    {
+      badge: 'Atoll',
+      title: 'Rancangan Sistem Komunikasi Seluler 4G Kota Salatiga',
+      desc: 'Melakukan perencanaan jaringan akses radio 4G LTE untuk wilayah Kota Salatiga menggunakan perangkat lunak Atoll.',
+      points: [
+        'Pemetaan area layanan dan estimasi kebutuhan trafik pelanggan.',
+        'Penentuan jumlah site eNodeB, azimuth, tinggi antena, dan mechanical/electrical tilt.',
+        'Simulasi prediksi cakupan sinyal (RSRP) dan kualitas interferensi (SINR).'
+      ]
+    },
+    {
+      badge: 'TEMS Investigation',
+      title: 'Analisis Kualitas Jaringan Seluler 2G, 3G, dan 4G',
+      desc: 'Melaksanakan pengukuran kualitas jaringan seluler secara langsung di lapangan menggunakan metode Drive Test.',
+      points: [
+        'Pengumpulan log data parameter radio untuk teknologi 2G (RxLev/RxQual), 3G (RSCP/EcNo), dan 4G (RSRP/RSRQ).',
+        'Identifikasi area dengan sinyal lemah (weak coverage) dan handover failure.',
+        'Penyusunan laporan evaluasi performa jaringan serta rekomendasi optimasi.'
+      ]
+    }
+  ];
+
+  const modal = document.getElementById('project-modal');
+  const modalBadge = document.getElementById('modal-badge');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalPoints = document.getElementById('modal-points');
+  const modalClose = document.getElementById('modal-close');
+
+  document.querySelectorAll('.project-detail-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.project);
+      const data = projectDetails[idx];
+      if (!data || !modal) return;
+
+      modalBadge.textContent = data.badge;
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.desc;
+      modalPoints.innerHTML = data.points.map((p) => `<li>${p}</li>`).join('');
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  modalClose?.addEventListener('click', closeModal);
+  modal?.querySelector('.modal-backdrop')?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+
+  // Copy Email Button
+  document.getElementById('copy-email')?.addEventListener('click', async () => {
+    const email = 'dimas.aviation777@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      showToast('Email berhasil disalin!');
+    } catch {
+      showToast(email);
+    }
+  });
+
+  // Print CV Button
+  document.getElementById('print-cv')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  // Contact Form -> mailto
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('sender-name').value.trim();
+    const subject = document.getElementById('sender-subject').value.trim();
+    const message = document.getElementById('sender-message').value.trim();
+
+    const body = encodeURIComponent(`Halo Dimas,\n\nNama: ${name}\n\n${message}`);
+    const mailtoUrl = `mailto:dimas.aviation777@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    window.location.href = mailtoUrl;
+    showToast('Membuka aplikasi email...');
+  });
+
+  // Subtle Network Topology Canvas Background
+  const canvas = document.getElementById('network-canvas');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const nodeCount = Math.min(48, Math.floor((width * height) / 28000));
+    const nodes = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 2 + 1.2
+    }));
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      const isLight = html.getAttribute('data-theme') === 'light';
+      const dotColor = isLight ? 'rgba(2, 132, 199, 0.45)' : 'rgba(6, 182, 212, 0.55)';
+      const lineBase = isLight ? '2, 132, 199' : '6, 182, 212';
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 145) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(${lineBase}, ${(1 - dist / 145) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+});

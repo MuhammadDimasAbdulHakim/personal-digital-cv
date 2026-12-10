@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal Digital CV Muhammad Dimas Abdul Hakim — Mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang. Spesialisasi Sistem Komunikasi Nirkabel, RF Planning, dan Jaringan Komputer." />
+  <meta name="keywords" content="Muhammad Dimas Abdul Hakim, Teknik Telekomunikasi, Polines, RF Engineering, Network Engineering, Pathloss, Atoll, CST Studio, TEMS, CCNA" />
+  <meta name="author" content="Muhammad Dimas Abdul Hakim" />
+  <title>Muhammad Dimas Abdul Hakim | Telecom & Network Digital CV</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Background Network Canvas -->
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#profile" class="nav-logo" aria-label="Beranda">
+        <span class="logo-dot"></span>
+        <span>DIMAS<span class="accent">.CV</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigasi Utama">
+        <a href="#profile" class="nav-link active">Profile</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#certificates" class="nav-link">Certificates</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Ganti Tema Terang/Gelap" title="Ganti Tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="nav-toggle" class="icon-btn nav-toggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PERSONAL PROFILE / HERO -->
+    <section id="profile" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>D4 Teknik Telekomunikasi • Polines (2023–2027)</span>
+          </div>
+
+          <h1 class="hero-title">
+            Muhammad Dimas <br />
+            <span class="gradient-text">Abdul Hakim</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            <span class="mono-tag">&gt; Wireless Communication &amp; Network Enthusiast</span>
+          </p>
+
+          <p class="hero-desc">
+            Mahasiswa Sarjana Terapan Teknik Telekomunikasi di Politeknik Negeri Semarang yang berfokus pada perancangan transmisi nirkabel, desain antena mikrostrip, optimasi jaringan seluler, dan konfigurasi jaringan komputer.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Lihat Proyek</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+            <button id="print-cv" class="btn btn-ghost" title="Simpan atau Cetak CV sebagai PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Cetak CV</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num">4+</span>
+              <span class="stat-label">Proyek Telekomunikasi</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">4</span>
+              <span class="stat-label">Sertifikasi Cisco &amp; IT</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">6+</span>
+              <span class="stat-label">Engineering Tools</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-frame">
+            <div class="frame-glow"></div>
+            <img src="assets/profile.jpeg" alt="Foto Profil Muhammad Dimas Abdul Hakim" class="profile-img" />
+            <div class="profile-caption">
+              <span class="caption-dot"></span>
+              <span>Salatiga / Semarang, Jawa Tengah</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 // ABOUT ME</span>
+          <h2 class="section-title">Profil &amp; Tujuan Karier</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text card reveal">
+            <h3>Tentang Saya</h3>
+            <p>
+              Saya adalah mahasiswa Sarjana Terapan Teknik Telekomunikasi di Politeknik Negeri Semarang yang aktif dalam kegiatan perkuliahan dan organisasi. Saya memiliki ketertarikan mendalam pada bidang <strong>Sistem Komunikasi Nirkabel</strong> dan <strong>Jaringan Komputer</strong>, termasuk perancangan link Point-to-Point, perancangan serta fabrikasi antena mikrostrip, hingga konfigurasi dan optimasi jaringan.
+            </p>
+            <p>
+              Sebagai pribadi yang senang mempelajari hal-hal baru dan mudah beradaptasi dengan lingkungan, saya bertujuan untuk berkontribusi sebagai <em>Telecommunication / RF &amp; Network Engineer</em> yang andal dalam membangun infrastruktur konektivitas modern.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <div class="pillar-card card reveal">
+              <div class="pillar-icon">📡</div>
+              <h4>Wireless &amp; RF Design</h4>
+              <p>Simulasi link microwave Point-to-Point (Pathloss 5) &amp; desain antena mikrostrip array (CST Studio).</p>
+            </div>
+            <div class="pillar-card card reveal">
+              <div class="pillar-icon">📶</div>
+              <h4>Cellular Planning &amp; Drive Test</h4>
+              <p>Perencanaan jaringan seluler 4G (Atoll) serta analisis kualitas sinyal 2G/3G/4G (TEMS Investigation).</p>
+            </div>
+            <div class="pillar-card card reveal">
+              <div class="pillar-icon">🌐</div>
+              <h4>Computer Networking</h4>
+              <p>Konfigurasi switching, routing, dan wireless enterprise dengan fondasi sertifikasi Cisco CCNA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 // EDUCATION</span>
+          <h2 class="section-title">Riwayat Pendidikan</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item card reveal">
+            <div class="timeline-badge">2023 – 2027</div>
+            <div class="timeline-body">
+              <h3>Politeknik Negeri Semarang (POLINES)</h3>
+              <p class="timeline-role">Sarjana Terapan (D4) — Teknik Telekomunikasi</p>
+              <p class="timeline-desc">
+                Fokus studi pada sistem komunikasi nirkabel, teknik transmisi gelombang mikro, perancangan antena, perencanaan dan optimasi jaringan seluler, serta manajemen dan konfigurasi jaringan komputer.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Sistem Komunikasi Nirkabel</span>
+                <span class="tag">Antena &amp; Propagasi</span>
+                <span class="tag">Jaringan Seluler 4G</span>
+                <span class="tag">Jaringan Komputer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 // SKILLS</span>
+          <h2 class="section-title">Kemampuan Teknis &amp; Nonteknis</h2>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Keahlian">
+          <button class="filter-btn active" data-skill-filter="all">Semua</button>
+          <button class="filter-btn" data-skill-filter="hard">Hard Skills &amp; Tools</button>
+          <button class="filter-btn" data-skill-filter="soft">Soft Skills</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Hard Skills -->
+          <div class="skill-card card reveal" data-skill-type="hard">
+            <div class="skill-top">
+              <span class="skill-category">RF Transmission</span>
+              <span class="skill-level">90%</span>
+            </div>
+            <h3>Pathloss 5</h3>
+            <p>Perancangan dan analisis link budget transmisi microwave Point-to-Point.</p>
+            <div class="progress-bar"><span style="--w: 90%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="hard">
+            <div class="skill-top">
+              <span class="skill-category">Antenna Design</span>
+              <span class="skill-level">85%</span>
+            </div>
+            <h3>CST Studio Suite</h3>
+            <p>Pemodelan, simulasi parameter-S, dan pola radiasi antena mikrostrip.</p>
+            <div class="progress-bar"><span style="--w: 85%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="hard">
+            <div class="skill-top">
+              <span class="skill-category">Radio Planning</span>
+              <span class="skill-level">85%</span>
+            </div>
+            <h3>Atoll</h3>
+            <p>Perencanaan cakupan dan kapasitas jaringan komunikasi seluler 4G LTE.</p>
+            <div class="progress-bar"><span style="--w: 85%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="hard">
+            <div class="skill-top">
+              <span class="skill-category">Drive Test</span>
+              <span class="skill-level">85%</span>
+            </div>
+            <h3>TEMS Investigation</h3>
+            <p>Pengukuran dan analisis kualitas sinyal jaringan seluler 2G, 3G, dan 4G.</p>
+            <div class="progress-bar"><span style="--w: 85%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="hard">
+            <div class="skill-top">
+              <span class="skill-category">Networking</span>
+              <span class="skill-level">88%</span>
+            </div>
+            <h3>Cisco Packet Tracer</h3>
+            <p>Simulasi topologi jaringan, VLAN, routing statis/dinamis, dan wireless.</p>
+            <div class="progress-bar"><span style="--w: 88%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="hard">
+            <div class="skill-top">
+              <span class="skill-category">Productivity</span>
+              <span class="skill-level">92%</span>
+            </div>
+            <h3>Microsoft Office</h3>
+            <p>Dokumentasi teknis, analisis data, dan presentasi (Word, Excel, PowerPoint).</p>
+            <div class="progress-bar"><span style="--w: 92%"></span></div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="skill-card card reveal" data-skill-type="soft">
+            <div class="skill-top">
+              <span class="skill-category">Soft Skill</span>
+              <span class="skill-level">Core</span>
+            </div>
+            <h3>Manajemen Waktu</h3>
+            <p>Mengatur prioritas antara tugas kuliah teknis, praktikum, dan kegiatan organisasi.</p>
+            <div class="progress-bar"><span style="--w: 90%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="soft">
+            <div class="skill-top">
+              <span class="skill-category">Soft Skill</span>
+              <span class="skill-level">Core</span>
+            </div>
+            <h3>Kerjasama Tim</h3>
+            <p>Berkolaborasi efektif dalam tim proyek laboratorium maupun kepanitiaan UKM.</p>
+            <div class="progress-bar"><span style="--w: 92%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="soft">
+            <div class="skill-top">
+              <span class="skill-category">Soft Skill</span>
+              <span class="skill-level">Core</span>
+            </div>
+            <h3>Kepemimpinan</h3>
+            <p>Mengkoordinasikan anggota dan mengambil inisiatif dalam pelaksanaan kegiatan.</p>
+            <div class="progress-bar"><span style="--w: 85%"></span></div>
+          </div>
+
+          <div class="skill-card card reveal" data-skill-type="soft">
+            <div class="skill-top">
+              <span class="skill-category">Soft Skill</span>
+              <span class="skill-level">Core</span>
+            </div>
+            <h3>Komunikasi</h3>
+            <p>Menyampaikan hasil analisis teknis dan laporan secara jelas dan terstruktur.</p>
+            <div class="progress-bar"><span style="--w: 88%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 // EXPERIENCE</span>
+          <h2 class="section-title">Pengalaman Organisasi</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item card reveal">
+            <div class="timeline-badge">2024 – 2025</div>
+            <div class="timeline-body">
+              <h3>Anggota Aktif — UKM PCC (Polytechnic Computer Club)</h3>
+              <p class="timeline-role">Politeknik Negeri Semarang</p>
+              <ul class="exp-list">
+                <li>Berperan aktif di Unit Kegiatan Mahasiswa internal yang bergerak di bidang teknologi komputer (networking, software, dan multimedia).</li>
+                <li>Bertanggung jawab mengelola dan menyukseskan berbagai kegiatan organisasi baik di dalam maupun luar kampus.</li>
+                <li>Mengasah kemampuan praktis di bidang jaringan komputer melalui pelatihan dan kolaborasi antaranggota.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 // PROJECTS</span>
+          <h2 class="section-title">Proyek &amp; Praktikum Unggulan</h2>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Proyek">
+          <button class="filter-btn active" data-project-filter="all">Semua Proyek</button>
+          <button class="filter-btn" data-project-filter="rf">RF &amp; Antena</button>
+          <button class="filter-btn" data-project-filter="cellular">Jaringan Seluler</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card card reveal" data-project-cat="rf">
+            <div class="project-header">
+              <span class="project-badge">Pathloss 5</span>
+              <span class="project-type">RF Transmission</span>
+            </div>
+            <h3>Rancangan Transmisi Microwave Point-to-Point</h3>
+            <p>Perencanaan link transmisi gelombang mikro antar-site mencakup profil lintasan, Line of Sight (LoS), Fresnel zone, dan perhitungan link budget.</p>
+            <button class="btn-link project-detail-btn" data-project="0">Lihat Detail &rarr;</button>
+          </article>
+
+          <article class="project-card card reveal" data-project-cat="rf">
+            <div class="project-header">
+              <span class="project-badge">CST Studio</span>
+              <span class="project-type">Antenna Design</span>
+            </div>
+            <h3>Desain Antena Mikrostrip 915 MHz (4x1 Array)</h3>
+            <p>Pemodelan dan optimasi antena mikrostrip array 4x1 pada frekuensi 915 MHz untuk mendapatkan gain tinggi dan return loss optimal.</p>
+            <button class="btn-link project-detail-btn" data-project="1">Lihat Detail &rarr;</button>
+          </article>
+
+          <article class="project-card card reveal" data-project-cat="cellular">
+            <div class="project-header">
+              <span class="project-badge">Atoll</span>
+              <span class="project-type">Radio Planning</span>
+            </div>
+            <h3>Rancangan Sistem Komunikasi Seluler 4G Kota Salatiga</h3>
+            <p>Simulasi perencanaan jaringan LTE (coverage &amp; capacity planning) untuk wilayah Kota Salatiga menggunakan peta digital dan parameter eNodeB.</p>
+            <button class="btn-link project-detail-btn" data-project="2">Lihat Detail &rarr;</button>
+          </article>
+
+          <article class="project-card card reveal" data-project-cat="cellular">
+            <div class="project-header">
+              <span class="project-badge">TEMS Investigation</span>
+              <span class="project-type">Drive Test</span>
+            </div>
+            <h3>Analisis Kualitas Jaringan Seluler 2G, 3G, dan 4G</h3>
+            <p>Pengukuran lapangan dengan metode Drive Test untuk mengevaluasi KPI sinyal (RSRP, RSRQ, RSCP, RxLev) dan mengidentifikasi area blank spot.</p>
+            <button class="btn-link project-detail-btn" data-project="3">Lihat Detail &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CERTIFICATES -->
+    <section id="certificates" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">06 // CERTIFICATES</span>
+          <h2 class="section-title">Sertifikasi Kompetensi</h2>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-card card reveal">
+            <span class="cert-year">2025</span>
+            <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
+            <p>Cisco Networking Academy — Konfigurasi VLAN, STP, routing, serta keamanan jaringan nirkabel.</p>
+          </div>
+          <div class="cert-card card reveal">
+            <span class="cert-year">2025</span>
+            <h3>CCNA: Introduction to Networks</h3>
+            <p>Cisco Networking Academy — Arsitektur jaringan, model OSI/TCP-IP, subnetting IPv4/IPv6, dan Ethernet.</p>
+          </div>
+          <div class="cert-card card reveal">
+            <span class="cert-year">2024</span>
+            <h3>Dasar-Dasar Sistem Operasi</h3>
+            <p>Kompetensi fundamental manajemen sistem operasi, proses, memori, dan sistem berkas.</p>
+          </div>
+          <div class="cert-card card reveal">
+            <span class="cert-year">2023</span>
+            <h3>IT Essentials: Perangkat Keras dan Perangkat Lunak PC</h3>
+            <p>Cisco Networking Academy — Perakitan hardware PC, troubleshooting sistem, dan instalasi perangkat lunak.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">07 // CONTACT</span>
+          <h2 class="section-title">Mari Terhubung</h2>
+          <p class="section-desc">Tertarik berdiskusi tentang proyek telekomunikasi, jaringan, atau peluang magang/kolaborasi? Hubungi saya melalui kanal profesional di bawah ini.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info card reveal">
+            <h3>Informasi Kontak</h3>
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <div class="contact-value-row">
+                <a href="mailto:dimas.aviation777@gmail.com" class="contact-value">dimas.aviation777@gmail.com</a>
+                <button id="copy-email" class="copy-btn" title="Salin Email">Salin</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Domisili</span>
+              <span class="contact-value">Salatiga / Semarang, Jawa Tengah</span>
+            </div>
+
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/muhammad-dimas-abdul-hakim-a021a233a/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/MuhammadDimasAbdulHakim" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.instagram.com/masdimskuy_/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form card reveal">
+            <h3>Kirim Pesan Cepat</h3>
+            <div class="form-group">
+              <label for="sender-name">Nama Anda</label>
+              <input type="text" id="sender-name" name="name" placeholder="Contoh: Budi Santoso" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-subject">Subjek</label>
+              <input type="text" id="sender-subject" name="subject" placeholder="Contoh: Tawaran Kolaborasi / Magang" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-message">Pesan</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Kirim via Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content card">
+      <button id="modal-close" class="modal-close" aria-label="Tutup Detail Proyek">&times;</button>
+      <span id="modal-badge" class="project-badge"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <div class="modal-meta">
+        <h4>Fokus &amp; Parameter Teknis:</h4>
+        <ul id="modal-points"></ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Muhammad Dimas Abdul Hakim. Built with HTML5, CSS3 &amp; Modern JavaScript.</p>
+      <a href="#profile" class="back-to-top">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
