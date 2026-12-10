@@ -3,14 +3,14 @@
 Website **Personal Digital CV** yang dibuat untuk memenuhi tugas mata kuliah **Manajemen Jaringan Telekomunikasi** menggunakan metode **Vibe Coding (AI-Assisted Development)** dengan **Google Antigravity**.
 
 ## Deskripsi Proyek
-Website ini menampilkan identitas digital dan portofolio profesional **Muhammad Dimas Abdul Hakim** (Mahasiswa D4 Teknik Telekomunikasi, Politeknik Negeri Semarang) dengan tema **Dark Mode Telecom & Network Engineering**.
+Website ini menampilkan identitas digital dan portofolio profesional **Muhammad Dimas Abdul Hakim** (Mahasiswa D4 Teknik Telekomunikasi, Politeknik Negeri Semarang) dengan tema **Fresh Dark Emerald Telecom & Aviation CNS**.
 
 ### Bagian Konten Website
 1. **Personal Profile** — Nama lengkap, foto profil, status akademik, tombol aksi cepat, dan ringkasan pencapaian.
 2. **About Me** — Minat, karakter, tujuan karier, dan tiga pilar keahlian utama (Wireless & RF, Cellular Planning, Computer Networking).
 3. **Education** — Riwayat pendidikan di Politeknik Negeri Semarang (D4 Teknik Telekomunikasi, 2023–2027).
 4. **Skills** — Kemampuan teknis (*Pathloss 5, CST Studio Suite, Atoll, TEMS Investigation, Cisco Packet Tracer, Microsoft Office*) dan nonteknis (*Manajemen Waktu, Kerjasama Tim, Kepemimpinan, Komunikasi*) dengan filter interaktif.
-5. **Experience** — Pengalaman organisasi sebagai Anggota Aktif UKM PCC (2024–2025).
+5. **Experience** — Pengalaman Magang Industri 6 bulan di Perum LPPNPI (AirNav Indonesia) Cabang Semarang Divisi Teknik Telekomunikasi (CNS) serta Anggota Aktif UKM PCC (2024–2025).
 6. **Projects** — 4 proyek unggulan di bidang transmisi microwave, antena mikrostrip, perencanaan seluler 4G, dan drive test jaringan, lengkap dengan filter kategori dan modal detail teknis.
 7. **Certificates** — Daftar sertifikasi kompetensi (CCNA SRWE, CCNA ITN, Dasar-Dasar Sistem Operasi, IT Essentials).
 8. **Contact** — Informasi kontak profesional yang aman dipublikasikan, tombol salin email, tautan media sosial, serta formulir pesan cepat.

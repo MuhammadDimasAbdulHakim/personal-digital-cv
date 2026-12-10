@@ -245,8 +245,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function animate() {
       ctx.clearRect(0, 0, width, height);
       const isLight = html.getAttribute('data-theme') === 'light';
-      const dotColor = isLight ? 'rgba(2, 132, 199, 0.45)' : 'rgba(6, 182, 212, 0.55)';
-      const lineBase = isLight ? '2, 132, 199' : '6, 182, 212';
+      const dotColor = isLight ? 'rgba(5, 150, 105, 0.45)' : 'rgba(16, 185, 129, 0.58)';
+      const lineBase = isLight ? '5, 150, 105' : '16, 185, 129';
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];

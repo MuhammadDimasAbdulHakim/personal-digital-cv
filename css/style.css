@@ -1,24 +1,25 @@
 /* ==========================================================================
    PERSONAL DIGITAL CV — MUHAMMAD DIMAS ABDUL HAKIM
-   Theme: Dark Telecom & Network Engineering (with Light Mode toggle)
+   Theme: Fresh Dark Emerald Telecom & Aviation CNS (with Light Mode toggle)
    ========================================================================== */
 
 :root {
-  --bg-primary: #060b16;
-  --bg-secondary: #0b1222;
-  --bg-card: rgba(15, 23, 42, 0.72);
-  --bg-card-hover: rgba(20, 31, 56, 0.88);
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent: #06b6d4;
-  --accent-secondary: #3b82f6;
-  --accent-glow: rgba(6, 182, 212, 0.25);
-  --border-color: rgba(148, 163, 184, 0.14);
-  --border-accent: rgba(6, 182, 212, 0.4);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.45);
-  --nav-bg: rgba(6, 11, 22, 0.8);
-  --radius: 16px;
+  --bg-primary: #040d0a;
+  --bg-secondary: #071612;
+  --bg-card: rgba(10, 26, 20, 0.76);
+  --bg-card-hover: rgba(14, 36, 28, 0.92);
+  --text-primary: #ecfdf5;
+  --text-secondary: #94b3a7;
+  --text-muted: #5f7f73;
+  --accent: #10b981;
+  --accent-secondary: #34d399;
+  --accent-glow: rgba(16, 185, 129, 0.24);
+  --border-color: rgba(167, 243, 208, 0.12);
+  --border-accent: rgba(16, 185, 129, 0.44);
+  --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.52);
+  --nav-bg: rgba(4, 13, 10, 0.82);
+  --grid-line: rgba(16, 185, 129, 0.045);
+  --radius: 18px;
   --radius-sm: 10px;
   --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -26,20 +27,21 @@
 }
 
 [data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #eef2f6;
-  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-primary: #f4fbf7;
+  --bg-secondary: #e6f4ec;
+  --bg-card: rgba(255, 255, 255, 0.9);
   --bg-card-hover: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent: #0284c7;
-  --accent-secondary: #2563eb;
-  --accent-glow: rgba(2, 132, 199, 0.16);
-  --border-color: rgba(15, 23, 42, 0.1);
-  --border-accent: rgba(2, 132, 199, 0.35);
-  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.08);
-  --nav-bg: rgba(248, 250, 252, 0.85);
+  --text-primary: #06281e;
+  --text-secondary: #3c5c50;
+  --text-muted: #648276;
+  --accent: #059669;
+  --accent-secondary: #10b981;
+  --accent-glow: rgba(5, 150, 105, 0.16);
+  --border-color: rgba(6, 40, 30, 0.1);
+  --border-accent: rgba(5, 150, 105, 0.35);
+  --shadow-lg: 0 18px 40px rgba(6, 40, 30, 0.08);
+  --nav-bg: rgba(244, 251, 247, 0.86);
+  --grid-line: rgba(5, 150, 105, 0.055);
 }
 
 *, *::before, *::after {
@@ -56,6 +58,12 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.12), transparent 38%),
+    radial-gradient(circle at 85% 75%, rgba(52, 211, 153, 0.08), transparent 42%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
   color: var(--text-primary);
   line-height: 1.65;
   overflow-x: hidden;
@@ -93,15 +101,18 @@ body {
 }
 
 .card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   transition: transform var(--transition), border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
 }
 
 .card:hover {
+  transform: translateY(-3px);
   border-color: var(--border-accent);
   background: var(--bg-card-hover);
   box-shadow: var(--shadow-lg);
