@@ -553,6 +553,51 @@ body {
   gap: 0.45rem;
 }
 
+.exp-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.exp-photo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.exp-photo:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.exp-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+.exp-photo span {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .exp-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Filter Bar */
 .filter-bar {
   display: flex;
