@@ -181,6 +181,20 @@ document.addEventListener('DOMContentLoaded', () => {
         'Integrasi perangkat switch, wireless router/access point, serta pengalamatan IP untuk banyak host client.',
         'Pengujian konektivitas antar-ruangan menggunakan simulasi paket ICMP (ping) pada mode Realtime dan Physical.'
       ]
+    },
+    {
+      badge: 'IoT & Web Control',
+      title: 'Smart Fan Cooling System Berbasis IoT dan Web',
+      desc: 'Merancang sistem pendingin laptop pintar berbasis IoT yang dapat dikontrol dan dipantau secara online melalui antarmuka website dengan dua mode operasi (otomatis dan manual).',
+      images: [
+        'project%20picture/project%20IoT%20smart%20fan%20cooling%20system/IMG_20251123_081323_283@1621616579.jpg',
+        'project%20picture/project%20IoT%20smart%20fan%20cooling%20system/Screenshot%202026-12-12%20185208.png'
+      ],
+      points: [
+        'Integrasi mikrokontroler Wi-Fi (ESP32), sensor suhu & kelembapan DHT11, modul motor driver L298N, dan kipas DC 12V.',
+        'Mode Otomatis menyesuaikan kecepatan putaran kipas (PWM) berdasarkan pembacaan suhu dari sensor DHT11.',
+        'Mode Manual memungkinkan pengaturan kecepatan kipas kiri dan kanan secara langsung melalui website serta ditampilkan pada LCD 16x2.'
+      ]
     }
   ];
 
