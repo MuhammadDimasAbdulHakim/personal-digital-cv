@@ -11,7 +11,7 @@ Website ini menampilkan identitas digital dan portofolio profesional **Muhammad 
 3. **Education** — Riwayat pendidikan di Politeknik Negeri Semarang (D4 Teknik Telekomunikasi, 2023–2027).
 4. **Skills** — Kemampuan teknis (*Pathloss 5, CST Studio Suite, Atoll, TEMS Investigation, Cisco Packet Tracer, Microsoft Office*) dan nonteknis (*Manajemen Waktu, Kerjasama Tim, Kepemimpinan, Komunikasi*) dengan filter interaktif.
 5. **Experience** — Pengalaman Magang Industri 6 bulan di Perum LPPNPI (AirNav Indonesia) Cabang Semarang Divisi Teknik Telekomunikasi (CNS) serta Anggota Aktif UKM PCC (2024–2025).
-6. **Projects** — 4 proyek unggulan di bidang transmisi microwave, antena mikrostrip, perencanaan seluler 4G, dan drive test jaringan, lengkap dengan filter kategori dan modal detail teknis.
+6. **Projects** — 5 proyek unggulan di bidang transmisi microwave, antena mikrostrip, perencanaan seluler 4G, drive test jaringan, dan perancangan jaringan komputer kampus (Cisco Packet Tracer), lengkap dengan thumbnail gambar, filter kategori, serta modal galeri & detail teknis.
 7. **Certificates** — Daftar sertifikasi kompetensi (CCNA SRWE, CCNA ITN, Dasar-Dasar Sistem Operasi, IT Essentials).
 8. **Contact** — Informasi kontak profesional yang aman dipublikasikan, tombol salin email, tautan media sosial, serta formulir pesan cepat.
 

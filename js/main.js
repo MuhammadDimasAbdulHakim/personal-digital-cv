@@ -118,17 +118,21 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       badge: 'Pathloss 5',
       title: 'Rancangan Transmisi Microwave Point-to-Point',
-      desc: 'Merancang tautan komunikasi gelombang mikro Point-to-Point antar dua stasiun untuk memastikan keandalan transmisi bebas hambatan.',
+      desc: 'Merancang tautan komunikasi gelombang mikro Point-to-Point antar dua stasiun (Bawen–Jetak pada frekuensi 6000 MHz) untuk memastikan keandalan transmisi bebas hambatan.',
+      images: [
+        'project%20picture/Point%20to%20point/Screenshot%202026-12-12%20180137.png'
+      ],
       points: [
         'Analisis profil elevasi lintasan dan kelurusan Line of Sight (LoS).',
-        'Evaluasi clearance Fresnel Zone dan penentuan tinggi menara antena.',
-        'Perhitungan Link Budget (EIRP, Free Space Path Loss, Fade Margin, dan Availability).'
+        'Evaluasi clearance Fresnel Zone (60% F1) dan penentuan tinggi menara antena.',
+        'Perhitungan Link Budget (EIRP ~66 dBm, Free Space Loss 132.17 dB, Receive Signal -25.80 dBm, dan Thermal Fade Margin 38.20 dB).'
       ]
     },
     {
       badge: 'CST Studio Suite',
       title: 'Desain Antena Mikrostrip 915 MHz (4x1 Array)',
       desc: 'Merancang dan mensimulasikan antena mikrostrip konfigurasi 4x1 array yang bekerja pada pita frekuensi 915 MHz.',
+      images: [],
       points: [
         'Perhitungan dimensi patch, saluran pencatu (feedline), dan teknik matching impedansi.',
         'Optimasi parameter S11 (Return Loss < -10 dB) dan VSWR pada frekuensi kerja 915 MHz.',
@@ -139,9 +143,13 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Atoll',
       title: 'Rancangan Sistem Komunikasi Seluler 4G Kota Salatiga',
       desc: 'Melakukan perencanaan jaringan akses radio 4G LTE untuk wilayah Kota Salatiga menggunakan perangkat lunak Atoll.',
+      images: [
+        'project%20picture/rancang%20sistem%20seluler%204g%20salatiga/Screenshot%202026-12-12%20180756.png',
+        'project%20picture/rancang%20sistem%20seluler%204g%20salatiga/Screenshot%202026-12-12%20180807.png'
+      ],
       points: [
-        'Pemetaan area layanan dan estimasi kebutuhan trafik pelanggan.',
-        'Penentuan jumlah site eNodeB, azimuth, tinggi antena, dan mechanical/electrical tilt.',
+        'Pemetaan area layanan dan estimasi kebutuhan trafik pelanggan di Kota Salatiga.',
+        'Penentuan lokasi site eNodeB, azimuth, tinggi antena, dan mechanical/electrical tilt.',
         'Simulasi prediksi cakupan sinyal (RSRP) dan kualitas interferensi (SINR).'
       ]
     },
@@ -149,10 +157,29 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'TEMS Investigation',
       title: 'Analisis Kualitas Jaringan Seluler 2G, 3G, dan 4G',
       desc: 'Melaksanakan pengukuran kualitas jaringan seluler secara langsung di lapangan menggunakan metode Drive Test.',
+      images: [
+        'project%20picture/analisa%20kualiatas%20sinyal%20jaringan%202g%203g%204g/Screenshot%202026-12-12%20180913.png',
+        'project%20picture/analisa%20kualiatas%20sinyal%20jaringan%202g%203g%204g/Screenshot%202026-12-12%20180928.png'
+      ],
       points: [
         'Pengumpulan log data parameter radio untuk teknologi 2G (RxLev/RxQual), 3G (RSCP/EcNo), dan 4G (RSRP/RSRQ).',
-        'Identifikasi area dengan sinyal lemah (weak coverage) dan handover failure.',
+        'Identifikasi event handover, dropped call, serta area dengan sinyal lemah (weak coverage).',
         'Penyusunan laporan evaluasi performa jaringan serta rekomendasi optimasi.'
+      ]
+    },
+    {
+      badge: 'Cisco Packet Tracer',
+      title: 'Perancangan Sistem Jaringan Komputer Kampus',
+      desc: 'Merancang dan mensimulasikan infrastruktur jaringan komputer gedung kampus multi-ruangan dalam mode Logical dan Physical (denah Lantai 4 & peta lokasi).',
+      images: [
+        'project%20picture/perancangan%20sistem%20jaringan%20komputer%20kampus%20berbasis%20cisco%20packet%20tracer/Screenshot%202026-12-12%20181237.png',
+        'project%20picture/perancangan%20sistem%20jaringan%20komputer%20kampus%20berbasis%20cisco%20packet%20tracer/Screenshot%202026-12-12%20181336.png',
+        'project%20picture/perancangan%20sistem%20jaringan%20komputer%20kampus%20berbasis%20cisco%20packet%20tracer/Screenshot%202026-12-12%20181346.png'
+      ],
+      points: [
+        'Perancangan topologi jaringan untuk Ruang Dekan, Ruang Rapat, Perpustakaan, dan ruang kelas (Kelas 4.1–4.3).',
+        'Integrasi perangkat switch, wireless router/access point, serta pengalamatan IP untuk banyak host client.',
+        'Pengujian konektivitas antar-ruangan menggunakan simulasi paket ICMP (ping) pada mode Realtime dan Physical.'
       ]
     }
   ];
@@ -161,6 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBadge = document.getElementById('modal-badge');
   const modalTitle = document.getElementById('modal-title');
   const modalDesc = document.getElementById('modal-desc');
+  const modalGallery = document.getElementById('modal-gallery');
   const modalPoints = document.getElementById('modal-points');
   const modalClose = document.getElementById('modal-close');
 
@@ -173,6 +201,14 @@ document.addEventListener('DOMContentLoaded', () => {
       modalBadge.textContent = data.badge;
       modalTitle.textContent = data.title;
       modalDesc.textContent = data.desc;
+      if (modalGallery) {
+        modalGallery.innerHTML = (data.images || [])
+          .map(
+            (src, i) =>
+              `<a href="${src}" target="_blank" rel="noopener noreferrer" title="Buka gambar penuh"><img src="${src}" alt="${data.title} - Gambar ${i + 1}" loading="lazy" /></a>`
+          )
+          .join('');
+      }
       modalPoints.innerHTML = data.points.map((p) => `<li>${p}</li>`).join('');
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
