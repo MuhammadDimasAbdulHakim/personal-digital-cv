@@ -195,6 +195,36 @@ document.addEventListener('DOMContentLoaded', () => {
         'Mode Otomatis menyesuaikan kecepatan putaran kipas (PWM) berdasarkan pembacaan suhu dari sensor DHT11.',
         'Mode Manual memungkinkan pengaturan kecepatan kipas kiri dan kanan secara langsung melalui website serta ditampilkan pada LCD 16x2.'
       ]
+    },
+    {
+      badge: 'OTDR • OptiSystem',
+      title: 'Splicing Fiber Optik, Analisis OTDR & Simulasi FTTH',
+      desc: 'Melakukan penyambungan kabel serat optik single-mode, pengujian kualitas sambungan dan link optik menggunakan OTDR, serta perancangan simulasi jaringan akses FTTH dengan OptiSystem.',
+      images: [
+        'project%20picture/Fiber%20optik/WhatsApp%20Image%202026-12-13%20at%208.38.47%20PM.jpeg',
+        'project%20picture/Fiber%20optik/WhatsApp%20Image%202026-12-13%20at%208.38.46%20PM.jpeg',
+        'project%20picture/Fiber%20optik/IMG-20241215-WA0061.jpg'
+      ],
+      points: [
+        'Penyambungan inti serat optik Single Mode (SM) menggunakan Fusion Splicer dengan proteksi sleeve 60mm.',
+        'Pengukuran dan analisis kurva OTDR pada panjang gelombang 1310 nm (total loss, atenuasi dB/km, dan deteksi jarak event/ujung fiber).',
+        'Simulasi arsitektur jaringan Fiber-to-the-Home (FTTH) dan evaluasi power link budget menggunakan software OptiSystem.'
+      ]
+    },
+    {
+      badge: 'ExpressPCB • EasyEDA',
+      title: 'Perancangan & Fabrikasi PCB Sirkuit Elektronik',
+      desc: 'Merancang skematik dan jalur layout Printed Circuit Board (PCB) hingga merealisasikannya menjadi papan sirkuit fisik siap pakai.',
+      images: [
+        'project%20picture/PCB/WhatsApp%20Image%202026-12-13%20at%208.41.53%20PM.jpeg',
+        'project%20picture/PCB/WhatsApp%20Image%202026-12-13%20at%208.41.37%20PM.jpeg',
+        'project%20picture/PCB/WhatsApp%20Image%202026-12-13%20at%208.42.41%20PM.jpeg'
+      ],
+      points: [
+        'Desain layout PCB rangkaian pemancar Mic Wireless (3 x 5 cm, trace 1 mm) menggunakan ExpressPCB hingga proses etching dan penyolderan komponen nyata.',
+        'Perancangan layout PCB multi-layer pada EasyEDA yang mengintegrasikan modul ESP-WROOM, LoRa RFM95W, dan antarmuka RS485.',
+        'Pengujian fisik kontinuitas jalur, pemasangan komponen pasif/aktif, dan verifikasi fungsi sirkuit.'
+      ]
     }
   ];
 
