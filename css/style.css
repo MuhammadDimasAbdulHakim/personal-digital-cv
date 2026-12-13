@@ -386,8 +386,7 @@ body {
 
 .profile-showcase {
   position: relative;
-  padding-left: 28px;
-  padding-bottom: 18px;
+  padding-left: 34px;
 }
 
 .profile-img {
@@ -402,8 +401,8 @@ body {
 .profile-floating {
   position: absolute;
   left: 0;
-  bottom: 0;
-  width: 136px;
+  bottom: 62px;
+  width: 132px;
   padding: 6px;
   border-radius: 18px;
   background: var(--bg-primary);
