@@ -808,6 +808,19 @@ body {
   color: var(--text-secondary);
 }
 
+.cert-verify {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cert-verify:hover {
+  text-decoration: underline;
+}
+
 /* Contact */
 .contact-grid {
   display: grid;
