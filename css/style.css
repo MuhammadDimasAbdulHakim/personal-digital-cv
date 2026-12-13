@@ -222,8 +222,8 @@ body {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 3rem;
+  grid-template-columns: 1.08fr 0.96fr;
+  gap: 2.5rem;
   align-items: center;
 }
 
@@ -384,13 +384,45 @@ body {
   border-radius: 30px;
 }
 
+.profile-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.profile-slot {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
 .profile-img {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center 45%;
-  border-radius: 14px;
   display: block;
+}
+
+.profile-img-formal {
+  object-position: center 15%;
+}
+
+.profile-tag {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  text-align: center;
+  padding: 0.28rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(4, 13, 10, 0.72);
+  backdrop-filter: blur(6px);
+  color: #ecfdf5;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .profile-caption {
@@ -1138,7 +1170,8 @@ body {
 
   .hero-visual {
     order: -1;
-    max-width: 380px;
+    max-width: 480px;
+    width: 100%;
     margin-inline: auto;
   }
 
