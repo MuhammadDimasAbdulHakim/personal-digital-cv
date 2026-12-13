@@ -12,7 +12,7 @@ Website ini menampilkan identitas digital dan portofolio profesional **Muhammad 
 4. **Skills** — Kemampuan teknis (*Pathloss 5, CST Studio Suite, Atoll, TEMS Investigation, Cisco Packet Tracer, Microsoft Office*) dan nonteknis (*Manajemen Waktu, Kerjasama Tim, Kepemimpinan, Komunikasi*) dengan filter interaktif.
 5. **Experience** — Pengalaman Magang Industri 6 bulan di Perum LPPNPI (AirNav Indonesia) Cabang Semarang Divisi Teknik Telekomunikasi (CNS) serta Anggota Aktif UKM PCC (2024–2025).
 6. **Projects** — 6 proyek unggulan di bidang transmisi microwave, antena mikrostrip, perencanaan seluler 4G, drive test jaringan, perancangan jaringan komputer kampus (Cisco Packet Tracer), serta Smart Fan Cooling System berbasis IoT dan Web, lengkap dengan thumbnail gambar, filter kategori, serta modal galeri & detail teknis.
-7. **Certificates** — Daftar 5 sertifikasi kompetensi (CCNA SRWE, CCNA ITN, NDG Linux Unhatched, Dasar-Dasar Sistem Operasi, IT Essentials).
+7. **Certificates** — Daftar 6 sertifikasi kompetensi (CCNA ENSA, CCNA SRWE, NDG Linux Unhatched, CCNA ITN, Operating Systems Basics, IT Essentials) lengkap dengan gambar sertifikat.
 8. **Contact** — Informasi kontak profesional yang aman dipublikasikan, tombol salin email, tautan media sosial, serta formulir pesan cepat.
 
 ## Teknologi yang Digunakan
