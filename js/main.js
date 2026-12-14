@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         minute: '2-digit',
         hour12: false
       });
-      liveClock.textContent = `WIB ${timeStr}`;
+      liveClock.textContent = `${timeStr} WIB`;
     };
     updateClock();
     setInterval(updateClock, 30000);
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Skills Filter
   const skillButtons = document.querySelectorAll('[data-skill-filter]');
-  const skillCards = document.querySelectorAll('.skill-card');
+  const skillCards = document.querySelectorAll('.skill-tile');
 
   skillButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
