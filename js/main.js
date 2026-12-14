@@ -13,6 +13,23 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // Live Semarang WIB Clock in Hero Bento Widget
+  const liveClock = document.getElementById('live-clock');
+  if (liveClock) {
+    const updateClock = () => {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+      liveClock.textContent = `WIB ${timeStr}`;
+    };
+    updateClock();
+    setInterval(updateClock, 30000);
+  }
+
   // Toast helper
   let toastTimer;
   function showToast(message) {
@@ -271,8 +288,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
   });
 
-  // Copy Email Button
-  document.getElementById('copy-email')?.addEventListener('click', async () => {
+  // Copy Email Buttons (Hero Widget & Contact Section)
+  async function copyEmail() {
     const email = 'dimas.aviation777@gmail.com';
     try {
       await navigator.clipboard.writeText(email);
@@ -280,7 +297,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch {
       showToast(email);
     }
-  });
+  }
+  document.getElementById('copy-email')?.addEventListener('click', copyEmail);
+  document.getElementById('hero-copy-email')?.addEventListener('click', copyEmail);
 
   // Print CV Button
   document.getElementById('print-cv')?.addEventListener('click', () => {
