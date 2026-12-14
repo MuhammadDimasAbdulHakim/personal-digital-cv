@@ -15,7 +15,7 @@
   --tosca-dark: #061816;
   --border-color: rgba(241, 247, 246, 0.1);
   --border-tosca: rgba(20, 184, 166, 0.45);
-  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -184,21 +184,35 @@ body {
   align-items: center;
 }
 
+.hero-identity {
+  margin-bottom: 1.05rem;
+}
+
 .hero-kicker {
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--tosca-bright);
+  margin-bottom: 0.25rem;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.2;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.7rem, 5.5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
   margin-bottom: 1.4rem;
 }
 
